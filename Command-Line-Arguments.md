@@ -17,4 +17,6 @@ Command line arguments tell the pipeline how to run different processes and what
 `--perc_identity` takes a float < 1 and tells BLAST to drop any matches that are not similar enough to the query.  
 `--query_cov` takes a float < 1 and tells BLAST to drop any matches that do not have enough coverage.
 `--max_accepts` takes an integer and tells BLAST to stop querying a sequence once it has the desired number of hits.
+## Using a config file
+If you'd like your run to be easily reproducible, you can store your arguments in a file called config.ini. If the pipeline is run with no arguments, it will use the arguments in this file as defaults. Refer to the file `config.ini` for formatting.
   

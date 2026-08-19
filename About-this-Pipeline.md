@@ -10,5 +10,16 @@ QIIME2 v.2025.4.0
 BioPython v.1.85  
 openpyxl v.3.1.5
 ```
+QIIME2 can be easily installed (per the QIIME2 [website](https://library.qiime2.org/quickstart/qiime2)) by creating a conda environment with its dependencies:
+```
+conda env create \
+  --name rachis-qiime2-2025.4 \
+  --file https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2025.4/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml
+```
+After activating the new environment, BioPython and openpyxl can be installed like so:
+```
+conda install biopython=1.85 -c conda conda-forge bioconda
+conda install openpyxl=3.1.5 -c conda conda-forge
+```
 ## Running the Pipeline
-After activating the conda environment, this pipeline can be run by using the command `python metabarcoding_pipeline.py`. There are several required arguments, but most of them are covered by the config file. The only argument the user needs to supply is either a `--manifest` or and `--archive`. More information can be found on the Arguments page **(LINK)**.
+After activating the conda environment, this pipeline can be run by using the command `python metabarcoding_pipeline.py`. There are several required arguments, but most of them are covered by the config file. The only argument the user needs to supply is either a `--manifest` or an `--archive`. More information can be found on the Arguments page **(LINK)**.

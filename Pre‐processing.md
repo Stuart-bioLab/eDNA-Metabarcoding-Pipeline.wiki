@@ -29,4 +29,4 @@ qiime demux summarize \
 --p-n 10 \ # this will give you a look at the first 10 reads
 --o-visualization sample_summary.qzv # you can name the output file whatever you want
 ```
-You can then visualize the quality plots using...
+You can then visualize the quality plots by visiting the QIIME2 [website](https://view.qiime2.org/) and dragging and dropping the .qzv file.

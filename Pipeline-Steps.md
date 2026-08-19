@@ -1,7 +1,7 @@
 ## Data importing
-Takes manifest file and imports reads into archive file using `qiime tools import`. This file is how the pipeline accesses the reads for subsequent processes. 
+The first step of the pipeline takes a manifest file supplied with the `--manifest` argument and imports reads into QIIME2 archive format using `qiime tools import`. This archive file is how the pipeline accesses the reads for all subsequent processes. The import step can take some time, so there is an option to pass the pipeline a previously-create archive file. If you have run the pipeline before or already imported reads for [quality control](https://github.com/Stuart-bioLab/eDNA-Metabarcoding-Pipeline/wiki/Pre%E2%80%90processing#quality-control), you can pass the archive file with the `--archive` argument. This will bypass the import step.
 ## Trimming
-Removes primers from the reads using `qiime cutadapt trim-paired`. Before normal trimming, the reverse complement primers are trimmed. 
+The next step trims primers from the reads, removing the primer sequence since the target barcode sequence does not contain this sequence. First, reverse complement primers are trimmed. Then, regular primers are trimmed. Both trimming steps use `qiime cutadapt trim-paired`. Primers are passed to pipeline using the `--forward_primer` and `--reverse_primer` arguments.
 ## Denoising
 Reads are denoised and resolved into amplicon sequence variants (ASVs) using `qiime dada2 denoise-paried`.
 ## Assigning taxonomy

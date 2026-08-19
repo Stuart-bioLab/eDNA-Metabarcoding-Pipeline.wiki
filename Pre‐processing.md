@@ -20,13 +20,13 @@ qiime tools import \
 --type SampleData[PairedEndSequencesWithQuality] \
 --input-path sample_manifest.tsv \ # this file comes from the make_manifest_metadata.py script
 --input format PairedEndFastqManifestPhred33V2 \
---output-path sample_read_archive.qza \ # you can name the output file whatever you want
+--output-path sample_read_archive.qza # you can name the output file whatever you want
 ```
 Then extract quality information.
 ```
 qiime demux summarize \
 --i-data sample_read_archive.qza \
 --p-n 10 \ # this will give you a look at the first 10 reads
---o-visualization sample_summary.qzv \ # you can name the output file whatever you want
+--o-visualization sample_summary.qzv # you can name the output file whatever you want
 ```
 You can then visualize the quality plots using...

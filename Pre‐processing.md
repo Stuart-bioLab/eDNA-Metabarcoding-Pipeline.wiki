@@ -13,3 +13,16 @@ The script make_manifest_metadata.py subsets the metadata for samples from the t
 The default database files were generated with CRABS and pull from the MIDORI2 and MitoFish databases. They are located in the `crabs_db_files` directory. The pipeline will access these files with no input from the user *IMPLEMENT THIS* but you can use the *ARGS* to change which filepaths to use. These files should be sufficient for most pipeline runs. However, if you would like to update them or create your own database files, refer to R. Patel's [CRABS workflow](https://github.com/richapatel138/WildMileDB). Note: when I built this database, I couldn't access the MIDORI website from CRABS, so I had to manually download and extract the most current MIDORI database.
 ### Files for BLAST
 BLAST runs with a different database built on sequences from NCBI. These files are located in the `blast_db_files` directory and like the CRABS files are the default for the pipeline. If you would like to retrieve the most current 12S vertebrate sequences from NCBI, you can run the `make_blast_database.py` script. Once again, the default database files should be sufficient for both steps. 
+## Quality Control
+Before running the pipeline, you may want to look at the quality of your sequence reads. This information is helpful for picking a truncation length for DADA2. Usually, you will want to truncate the reads at the point where quality begins to drop. First, import your reads into QIIME2 format. The archive created by the import step can be passed to the pipeline with the `--archive` argument to bypass importing later.
+```
+qiime tools import \
+--type SampleData[PairedEndSequencesWithQuality] \
+--input-path sample_manifest.tsv \ # this file comes from the make_manifest_metadata.py script
+--input format PairedEndFastqManifestPhred33V2 \
+--output-path sample_read_archive.qza \ # you can name the output file whatever you want
+```
+Then extract quality information.
+```
+qiime demux summarize sample_read_archive.qza
+```

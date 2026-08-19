@@ -24,5 +24,9 @@ qiime tools import \
 ```
 Then extract quality information.
 ```
-qiime demux summarize sample_read_archive.qza
+qiime demux summarize \
+--i-data sample_read_archive.qza \
+--p-n 10 \ # this will give you a look at the first 10 reads
+--o-visualization sample_summary.qzv \ # you can name the output file whatever you want
 ```
+You can then visualize the quality plots using...

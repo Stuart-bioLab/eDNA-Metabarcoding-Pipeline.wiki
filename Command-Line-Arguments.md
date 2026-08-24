@@ -8,12 +8,12 @@ Command line arguments tell the pipeline how to run different processes and what
 `--blast_database_tax` and `--blast_database_seq` are used for the BLAST step of taxonomic assignment. They require the paths to the reference sequence and taxonomy files in qiime format. These files are generated from NCBI and are supplied in this repo. Refer to the Database [section](https://github.com/Stuart-bioLab/eDNA-Metabarcoding-Pipeline/wiki/Pre%E2%80%90processing#database-files) for more information.  
 # Parameters
 ## General
-`--threads` Some functions called by the pipeline can run on multiple CPU cores. An integer passed with this argument tells the pipeline how many cores to use for applicable processes. If running from the lab computer, we have up to **NUMBER** threads. The default is **NUMBER**.  
+`--threads` Some functions called by the pipeline can run on multiple CPU cores. An integer passed with this argument tells the pipeline how many cores to use for applicable processes. If running from the lab computer, we have up to 24 threads. The default is 6.  
 ## Trimming
 `--forward_primer` and `--reverse_primer` take, respectively, the sequences of the forward and reverse primers used for metabarcoding. This is used for the trimming step. The default is the Riaz primer **CITATION**, which we used for the metabarcoding study.  
 ## DADA2
 `--trim_forward` and `--trim_reverse` each take an integer. These tell DADA2 where to trim reads before denoising. These can often be left on default.  
-`--trunc_forward`, `--trunc_reverse` each take an integer. These tell DADA2 how much of the end of the reads should be removed before denoising. The regions removed usually correlate with a drop in read quality near the end of the sequence. The trunc arguments may need to be adjusted based on read quality reports. See Quality Control section **(LINK)** for more information.  
+`--trunc_forward`, `--trunc_reverse` each take an integer. These tell DADA2 how much of the end of the reads should be removed before denoising. The regions removed usually correlate with a drop in read quality near the end of the sequence. The trunc arguments may need to be adjusted based on read quality reports. See [Quality Control](https://github.com/Stuart-bioLab/eDNA-Metabarcoding-Pipeline/wiki/Pre%E2%80%90processing#quality-control) for more information.  
 ## BLAST
 `--perc_identity` takes a float < 1 and tells BLAST to drop any matches that are not similar enough to the query.  
 `--query_cov` takes a float < 1 and tells BLAST to drop any matches that do not have enough coverage.  

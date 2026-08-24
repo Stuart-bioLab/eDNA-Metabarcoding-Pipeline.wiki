@@ -10,7 +10,7 @@ Command line arguments tell the pipeline how to run different processes and what
 ## General
 `--threads` Some functions called by the pipeline can run on multiple CPU cores. An integer passed with this argument tells the pipeline how many cores to use for applicable processes. If running from the lab computer, we have up to 24 threads. The default is 6.  
 ## Trimming
-`--forward_primer` and `--reverse_primer` take, respectively, the sequences of the forward and reverse primers used for metabarcoding. This is used for the trimming step. The default is the Riaz primer **CITATION**, which we used for the metabarcoding study.  
+`--forward_primer` and `--reverse_primer` take, respectively, the sequences of the forward and reverse primers used for metabarcoding. This is used for the trimming step. The default is the [Riaz](https://doi.org/10.1093/nar/gkr732) primer, which we used for the metabarcoding study.  
 ## DADA2
 `--trim_forward` and `--trim_reverse` each take an integer. These tell DADA2 where to trim reads before denoising. These can often be left on default.  
 `--trunc_forward`, `--trunc_reverse` each take an integer. These tell DADA2 how much of the end of the reads should be removed before denoising. The regions removed usually correlate with a drop in read quality near the end of the sequence. The trunc arguments may need to be adjusted based on read quality reports. See [Quality Control](https://github.com/Stuart-bioLab/eDNA-Metabarcoding-Pipeline/wiki/Pre%E2%80%90processing#quality-control) for more information.  

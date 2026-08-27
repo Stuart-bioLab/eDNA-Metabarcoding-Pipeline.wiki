@@ -22,4 +22,4 @@ conda install biopython=1.85 -c conda conda-forge bioconda
 conda install openpyxl=3.1.5 -c conda conda-forge
 ```
 ## Running the Pipeline
-After activating the conda environment, this pipeline can be run by using the command `python metabarcoding_pipeline.py`. There are several required arguments, but most of them are covered by the config file. The only argument the user needs to supply is either a `--manifest` or an `--archive`. More information can be found on the Command Line Arguments [page](https://github.com/Stuart-bioLab/eDNA-Metabarcoding-Pipeline/wiki/Command-Line-Arguments).
+First, clone this repository, then move into it using `cd eDNA-Metabarcoding-Pipeline`. Then, activate the conda environment and run the command `python metabarcoding_pipeline.py`. There are several required arguments, but most of them are covered by the config file. The only argument the user needs to supply is either a `--manifest` or an `--archive`. More information can be found on the Command Line Arguments [page](https://github.com/Stuart-bioLab/eDNA-Metabarcoding-Pipeline/wiki/Command-Line-Arguments).

@@ -1,5 +1,5 @@
 # Manifest and Metadata
-Before running the pipeline, you'll need a manifest file and metadata that matches the manifest. The data for this project are in disparate files
+Before running the pipeline, you'll need a manifest file and metadata that matches the manifest. The script detailed in this section is useful for collecting the data for Stuart Lab studies into one file. However, it is not necessary to run this script if you are using your own data. 
 ## Manifest file layout
 To access reads, QIIME2 requires a manifest file mapping samples to sequence read file paths. This manifest file is a tsv with three columns: `sample-id`, `forward-absolute-filepath`, and `reverse-absolute-filepath`. Each row contains the id for a sample to be processed followed by the absolute path to the forward reads and the absolute path to the reverse reads.  
 ## Generating manifest and metadata

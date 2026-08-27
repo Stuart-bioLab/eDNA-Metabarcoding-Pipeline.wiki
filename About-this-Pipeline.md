@@ -15,7 +15,7 @@ openpyxl v.3.1.5
 QIIME2 can be easily installed (per the QIIME2 [website](https://library.qiime2.org/quickstart/qiime2)) by creating a conda environment with its dependencies:
 ```
 conda env create \
-  --name rachis-qiime2-2025.4 \
+  --name qiime2-env \
   --file https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2025.4/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml
 ```
 After activating the new environment, BioPython and openpyxl can be installed like so:

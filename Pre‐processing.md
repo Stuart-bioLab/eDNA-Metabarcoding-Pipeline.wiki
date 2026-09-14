@@ -14,18 +14,4 @@ The default database files were generated with CRABS and pull from the MIDORI2 a
 ### Files for BLAST
 BLAST runs with a different database built on sequences from NCBI. These files are located in the `blast_db_files` directory and like the CRABS files are the default for the pipeline. If you would like to retrieve the most current 12S vertebrate sequences from NCBI, you can run the `build_blast_database.py` script. Once again, the default database files should be sufficient for both steps. 
 ## Quality Control
-Before running the pipeline, you may want to look at the quality of your sequence reads. This information is helpful for picking a truncation length for DADA2. Usually, you will want to truncate the reads at the point where quality begins to drop. First, import your reads into QIIME2 format. The archive created by the import step can be passed to the pipeline with the `--archive` argument to bypass importing later.
-```
-qiime tools import \
---type SampleData[PairedEndSequencesWithQuality] \
---input-path sample_manifest.tsv \ # this file comes from the make_manifest_metadata.py script
---input format PairedEndFastqManifestPhred33V2 \
---output-path sample_read_archive.qza # you can name the output file whatever you want
-```
-Then extract quality information.
-```
-qiime demux summarize \
---i-data sample_read_archive.qza \
---o-visualization sample_summary.qzv # you can name the output file whatever you want
-```
-You can then visualize the quality plots by visiting the QIIME2 [website](https://view.qiime2.org/) and dragging and dropping the .qzv file.
+Before running the pipeline, you may want to look at the quality of your sequence reads. This information is helpful for picking a truncation length for DADA2. Usually, you will want to truncate the reads at the point where quality begins to drop. First, run `locate_samples.py` and generate manifests for the studies you are interested in. Then, to run the quality control script, type `quality_control.py` followed by a space-separated list of manifest files. The script will generate quality reports for every sample in the manifests provided and summarize the output in a directory called `fastqc_reports`.

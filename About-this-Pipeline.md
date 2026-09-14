@@ -2,7 +2,7 @@
 The main Python pipeline handles data processing. It goes from raw sequence read data to feature table. Intermediate files are output at several steps of the pipeline and are detailed below.
 # How to Use this Pipeline
 ## Running the Pipeline
-First, clone this repository, then move into it using `cd eDNA-Metabarcoding-Pipeline`. Then, activate the conda environment (see below) and run the command `python metabarcoding_pipeline.py`. There are several required arguments, but most of them are covered by the config file. The only argument the user needs to supply is either a `--manifest` or an `--archive`. More information can be found on the Command Line Arguments [page](https://github.com/Stuart-bioLab/eDNA-Metabarcoding-Pipeline/wiki/Command-Line-Arguments).
+First, clone this repository, then move into it using `cd eDNA-Metabarcoding-Pipeline`. Then, activate the conda environment (see below) and run the command `python metabarcoding_pipeline.py`. There are several required arguments, but most of them are covered by the config file. The only arguments the user needs to supply is a manifest file to `--manifest` and an extraction blank file to `--blank_metadata`. More information can be found on the Command Line Arguments [page](https://github.com/Stuart-bioLab/eDNA-Metabarcoding-Pipeline/wiki/Command-Line-Arguments).
 ## Activating the Conda Environment
 All of the dependencies are contained in a conda environment already loaded on the workspace. Before running the pipeline, activate the conda environment by running `conda activate qiime2-env`.
 ### Dependencies

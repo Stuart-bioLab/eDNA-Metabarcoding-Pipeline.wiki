@@ -6,7 +6,7 @@ Some files required for input for the Pre-processing step are found in the OneDr
 # Files in External Drive
 ## Mounting a drive
 Files from sequencing runs are likely found on an external drive that should be mounted to drive prior to Pre-processing.  
-First, check to see if the drive is connected to the PC by opening the File Explorer, navigating to "This PC" and looking for "My Passport (G:)". If not, locate the drive and connect it to the PC.  
+First, check to see if the drive is connected to the PC by opening the File Explorer, navigating to `This PC` and looking for `My Passport (G:)`. If not, locate the drive and connect it to the PC.  
 Once the drive is connected, open VS Code and connect to Windows Subsystem for Linux (WSL). Then, navigate to Remote Explorer and connect to the eDNA-Metabarcoding-Pipeline directory. Then, mount the drive with the following command.
 ```
 sudo mount -t drvfs G: /mnt/g/

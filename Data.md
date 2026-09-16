@@ -52,3 +52,20 @@ The three taxonomic assignment steps produce a number of similar files. The file
 3. `method_retained_tax.tsv` contains the taxonomic assignments that meet the cutoff. This is species for VSEARCH and family, genus, and species for Naive Bayes and BLAST.
 4. Similarly, `method_unassigned_tax.tsv` contains assignments that did not make the cut.
 5. `method_unassigned_seqs.fasta` contains the sequences for these unassigned ASVs. It is also compressed as `method_unassigned_seqs.qza`.
+### Taxonomic Mapping
+A number of intermediate feature tables are produced while replacing ASVs with their taxonomy. These are found in `mapping_files`.
+#### Initial Files
+1. `final_tax.tsv` contains the best assignments for each ASV from VSEARCH, Naive Bayes, and BLAST. 
+2. `feature_table.biom` is the raw DADA2 feature table decompressed from a qiime archive to biom format.
+3. `feat_table.tsv` is the raw DADA2 feature table in the human-readable TSV format.
+#### Processed Files
+The raw feature table is processed over a few steps and produces the next files in order.
+1. `feat_tab_assigned.tsv` replaces each ASV with its best taxonomic assignment from `final_tax.tsv`.
+2. `feat_tab_no_ids.tsv` drops any ASVs that were left unassigned after BLAST.
+3. `feat_tab_unique.tsv` sums counts across ASVs that have the same taxonomy. There is only one row for each taxon in this table.
+### Filtering
+After adding taxonomy to the feature table, it is further processed to control for field and lab contamination. `feat_tab_unique.tsv` produces the next files in order in the `decontam` directory.
+1. `full_derep_ftab.tsv`: PCR replicates are collapsed to the sample level, summing read counts across replicates.
+2. `ftab_minus_eblank.tsv`: read counts from extraction blanks are subtracted from read counts for corresponding samples.
+3. `ftab_minus_fblank.tsv`: similarly, read counts from field blanks are subtracted from corresponding samples. This step also creates `ftab_just_fblanks.tsv' which contains read counts for field blanks only.
+4. `ftab_drop_zeros.tsv`: all taxa that have zero read counts across all samples following filtering are removed.

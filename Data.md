@@ -63,9 +63,12 @@ The raw feature table is processed over a few steps and produces the next files 
 1. `feat_tab_assigned.tsv` replaces each ASV with its best taxonomic assignment from `final_tax.tsv`.
 2. `feat_tab_no_ids.tsv` drops any ASVs that were left unassigned after BLAST.
 3. `feat_tab_unique.tsv` sums counts across ASVs that have the same taxonomy. There is only one row for each taxon in this table.
-### Filtering
+### Decontamination
 After adding taxonomy to the feature table, it is further processed to control for field and lab contamination. `feat_tab_unique.tsv` produces the next files in order in the `decontam` directory.
 1. `full_derep_ftab.tsv`: PCR replicates are collapsed to the sample level, summing read counts across replicates.
-2. `ftab_minus_eblank.tsv`: read counts from extraction blanks are subtracted from read counts for corresponding samples.
-3. `ftab_minus_fblank.tsv`: similarly, read counts from field blanks are subtracted from corresponding samples. This step also creates `ftab_just_fblanks.tsv' which contains read counts for field blanks only.
-4. `ftab_drop_zeros.tsv`: all taxa that have zero read counts across all samples following filtering are removed.
+2. `ftab_minus_eblank.tsv`: Read counts from extraction blanks are subtracted from read counts for corresponding samples.
+3. `ftab_minus_fblank.tsv`: Similarly, read counts from field blanks are subtracted from corresponding samples. This step also creates `ftab_just_fblanks.tsv' which contains read counts for field blanks only.
+4. `ftab_drop_zeros.tsv`: All taxa that have zero read counts across all samples following filtering are removed.
+5. `ftab_drop_contams.tsv`: Finally, taxa that are likely contaminants or misassignments are removed. The pipeline consults a built-in list of taxa to remove. This list was compiled by looking at feature tables from all samples and manually selecting taxa that were common contaminants or not present in Illinois. Refer to [Pipeline Steps](https://github.com/Stuart-bioLab/eDNA-Metabarcoding-Pipeline/wiki/Pipeline-Steps#contaminant-taxa-list) for a list of species.
+### Abundance Filtering
+The final step of the pipeline calculates relative abundance for the `ftab_drop_contams.tsv` file and drops taxa based on their overall relative abundance. These files are found in `final_output/`. Refer to [Pipeline Steps](https://github.com/Stuart-bioLab/eDNA-Metabarcoding-Pipeline/wiki/Pipeline-Steps#abundance-filtering) for more information. Each file is named `feat_tab_n_abundance.tsv` where `n` is the abundance cutoff for that table. For example, in `feat_tab_0.01_abundance.tsv`, any taxon that accounted for less than 1% of relative abundance is not present in the table.

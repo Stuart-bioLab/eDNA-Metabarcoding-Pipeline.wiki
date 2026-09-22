@@ -10,7 +10,14 @@ The script `locate_samples.py` subsets the input metadata for samples from the t
 ## Database Files
 Database files are located in this repository and will be accessed with no input from the user. However, if you would like to use different database files, you can pass your own database files (in qiime format) to `--crabs_database_seq`, `--crabs_database_tax`, `--blast_database_seq`, and `--blast_database_tax`. Refer to [Command Line Arguments](https://github.com/Stuart-bioLab/eDNA-Metabarcoding-Pipeline/wiki/Command-Line-Arguments) for more information.
 ### Files for VSEARCH and Naive Bayes steps
-The default database files were generated with CRABS and pull from the MIDORI2 and MitoFish databases. They are located in the `crabs_db_files` directory. These files should be sufficient for most pipeline runs. However, if you would like to update them or create your own database files, refer to R. Patel's [CRABS workflow](https://github.com/richapatel138/WildMileDB). Note: when I built this database, I couldn't access the MIDORI website from CRABS, so I had to manually download and extract the most current MIDORI database.
+#### Adding to the Current Database
+If you would like to add sequences to the databases, you can run the `append_to_database.py` script. This script takes a few arguments.  
+`--tax_file` takes the path to the taxonomy file from the database. currently, it is located at `picq_2024_12S_database/db_tax.qza`.  
+`--seq_file` takes the path to the sequence file from the database. currently, it is located at `picq_2024_12S_database/db_seq.qza`.  
+`--id_list` take a space-delimited list of genbank IDs.  
+The script takes genbank IDs as input, fetched the sequence and taxonomy for the entry, appends them to the sequence and taxonomy files, respectively, and imports the new files as qiime archives. You can then pass `updated_database/updated_seq.qza` and `updated_database/updated_tax.qza` to `--crabs_database_seq` and `--crabs_database_tax`, respectively, or change the paths in the `config.ini` file.
+#### Building a Database from Scratch
+Another option is to build your own database using public sequences. Refer to R. Patel's [CRABS workflow](https://github.com/richapatel138/WildMileDB) for steps on how to do that.
 ### Files for BLAST
 BLAST runs with a different database built on sequences from NCBI. These files are located in the `blast_db_files` directory and like the CRABS files are the default for the pipeline. If you would like to retrieve the most current 12S vertebrate sequences from NCBI, you can run the `build_blast_database.py` script. Once again, the default database files should be sufficient for both steps. 
 ## Quality Control

@@ -4,7 +4,7 @@ This page details pre-processing that must be completed prior to running the pip
 The script `locate_samples.py` subsets the input metadata for samples from the target study then searches the input directory and pulls out paths to files that are labelled with the sample ids from the target study. The script then creates a manifest for the pipeline.
 ### Arguments
 `--metadata` Path to metadata file. Defaults to the metadata in the project directory. You may pass your own metadata, but it must be in the same format at the file in project directory.  
-`--study` One of four studies "DamBaseline", "JuneJulyTemporal", "EbonyTemporal", or "Filter"  
+`--study` takes one of six inputs. "DamBaseline", "JuneJulyTemporal", "EbonyTemporal", "Filter_5.0v0.45", or "FoxSurvey" for the corresponding study or "AllSamples" for a run of the full dataset. These studies can be abbreviated to "d", "j", "e", "f", "s", and "a", respectively.
 `--data` Directory containing data. Assumes file structure where data is contained in multiple subdirectories.  
 `--file` If the script has already been run and `read_filepath_list.tsv` has already been generated, it can be passed to this argument to bypass the step that searches the data directory (which can take several minutes).
 ## Database Files

@@ -34,9 +34,9 @@ The following list contains nuisance taxa and taxa not native to Illinois. These
 11. *Scardinius erythrophthalmus*: European rudd species
 12. *Somateria mollissima*: Coastal sea duck species
 13. *Numida meleagris*: African guineafowl species
-14. Sturnus vulgaris*: European startling species
-15. Canis*: Genus including domestic dogs
-16. Canidae*: Family including domestic dogs
-17. Gallinula chloropus*: European moorhen species
+14. *Sturnus vulgaris*: European startling species
+15. *Canis*: Genus including domestic dogs
+16. *Canidae*: Family including domestic dogs
+17. *Gallinula chloropus*: European moorhen species
 ## Abundance Filtering
 Relative abundance is calculated for each sample. This is the proportion of reads that each taxon accounts for within each sample. These proportions are used to filter out low-count taxa from the feature table. First, read counts are summed across all samples. Then, relative abundance is calculated for each taxon using the gross reads for each taxon. The pipeline produces several final feature tables, each with a difference abundance cutoff. The outputs are feature tables with only taxa that account for more than n overall precent abundance in the data, where n is 10%, 5%, 1%, 0.5%, and 0.1%.

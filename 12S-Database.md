@@ -6,7 +6,7 @@ The database also included some species not extant in Illinois.
   
 We collected a list of all vertebrate species extant in Illinois from the IDNR's "Wild About" web pages.  
   
-Then, sequences for any species that were not present on this list were dropped from the database. This was done to minimize misassignments to species that were most likely not present in the Fox River. We retained some species that were not explicitly native to Illinois if they were common contaminants (Bos taurus, Felis catus, Canis lupus familiaris, Sus scrofa, Gallus gallus, Homo sapiens).  
+Then, sequences for any species that were not present on this list were dropped from the database. This was done to minimize misassignments to species that were most likely not present in the Fox River. We retained some species that were not explicitly native to Illinois if they were common contaminants (**Bos taurus**, Felis catus, Canis lupus familiaris, Sus scrofa, Gallus gallus, Homo sapiens).  
   
 In the previous step, I missed that goat (Capra hircus) sequences were included. Those were manually re-added to the pruned database.
   

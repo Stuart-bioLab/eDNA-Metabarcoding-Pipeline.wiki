@@ -14,5 +14,5 @@ We then looked at species present on the INDR website that were missing from the
   
 We then added the sequences from this list to the database using the following protocol. Exact commands run are in the `build_database.md` file.  
   
-Of the 261 species we wished to add, only 75 were able to be found by CRABS.  
+Of the 260 species we wished to add, only 74 were able to be found by CRABS.  
   

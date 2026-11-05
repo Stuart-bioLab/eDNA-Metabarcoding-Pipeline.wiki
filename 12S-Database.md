@@ -18,3 +18,5 @@ I'm running the pipeline three more times today:
 1. With the unedited Picq database
 2. With the database that only includes species recorded by INHS (i.e., the new database)
 3. With the new database minus historical taxonomy that does not match INHS
+  
+Then, run each with just fishes

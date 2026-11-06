@@ -20,3 +20,13 @@ I'm running the pipeline three more times today:
 3. With the new database minus historical taxonomy that does not match INHS
   
 Then, run each with just fishes
+
+there were a lot of nebulous species assignments with the new database so i wanted to get just fox river species rather than all of illinois.  
+  
+i went to gbif and tried to search in a polygon i drew around the river, but the site crashed.  
+  
+instead, i searched fox river in geopick and exported the WKT file for that area. i then imported it as a text delimited layer into qgis. i put a 1 km buffer around the area of the river. i then simplified the buffer to a tolerance of 500 meters since the default polygon was too large for gbif.  
+  
+i then pasted the WKT polygon into gbif's occurrences search > location > geometry field. once i got the results, i filtered for basis of record: preserved specimen and species name: vertebrata. occurrence status: present was enable by default so i also included that.  
+  
+I then downloaded the resulting species from the query.

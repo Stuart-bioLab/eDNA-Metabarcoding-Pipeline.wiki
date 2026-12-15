@@ -20,23 +20,13 @@ Most samples have several PCR replicates that the pipeline processes individuall
 ## Decontamination
 Alongside samples taken at the Fox River are field blank samples and extraction blank samples which help account for DNA contamination in the field and lab, respectively. Regular samples are paired with their corresponding blanks. Then, read counts present in extraction blanks are subtracted from sample read counts. Similarly, read counts in field blanks are subtracted from sample read counts. Then, any taxa that have a read count of zero across all samples are removed. Finally, nuisance and non-native taxa are removed.
 ### Contaminant Taxa List
-The following list contains nuisance taxa and taxa not native to Illinois. These taxa are removed in the last step of decontamination.
+The following list contains nuisance taxa that we expected to encounter in our samples. These taxa are removed in the last step of decontamination.
 1. *Homo sapiens*: Humans
 2. *Bos taurus*: Domestic cows
 3. *Gallus gallus*: Domestic chicken
 4. *Sus scrofa*: Domestic pig
 5. *Felis catus*: Domestic cat
-6. *Inia geoffrensis*: South American river dolphin species
-7. *Sternopygus dariensis*: South American knifefish species
-8. *Amblydoras gonzalezi*: South American catfish species
-9. *Brycon*: Genus including South American characins
-10. *Herichthys cyanoguttatus*: South American cichlid species
-11. *Scardinius erythrophthalmus*: European rudd species
-12. *Somateria mollissima*: Coastal sea duck species
-13. *Numida meleagris*: African guineafowl species
-14. *Sturnus vulgaris*: European startling species
-15. *Canis*: Genus including domestic dogs
-16. Canidae: Family including domestic dogs
-17. *Gallinula chloropus*: European moorhen species
+6. *Canis lupus familiaris*: Domestic dog
+7. *Capra hircus*: Domestic goat
 ## Abundance Filtering
 Relative abundance is calculated for each sample. This is the proportion of reads that each taxon accounts for within each sample. These proportions are used to filter out low-count taxa from the feature table. First, read counts are summed across all samples. Then, relative abundance is calculated for each taxon using the gross reads for each taxon. The pipeline produces several final feature tables, each with a difference abundance cutoff. The outputs are feature tables with only taxa that account for more than n overall precent abundance in the data, where n is 10%, 5%, 1%, 0.5%, and 0.1%.
